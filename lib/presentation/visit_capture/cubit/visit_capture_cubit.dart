@@ -33,7 +33,7 @@ class VisitCaptureCubit extends Cubit<VisitCaptureState> {
   final OpenCaptureRepository _openCaptures;
 
   /// The answer to the newest save: true when storage took its visit.
-  Future<bool> _newestSave = Future.value(true);
+  Future<bool> _newestSave = Future.syncValue(true);
 
   /// Reads the visit, the name of its client, the previous photos of its zones, and the photo directory.
   ///
@@ -133,7 +133,7 @@ class VisitCaptureCubit extends Cubit<VisitCaptureState> {
       if (record.photoIn(slot) case final replaced?) await _deleteFile(replaced);
     } else {
       // The state does not take the photo, so storage and the state differ only in what they differed before.
-      _newestSave = Future.value(areNotesStored);
+      _newestSave = Future.syncValue(areNotesStored);
       _show(after(VisitCaptureStatus.saveFailed));
       await _deleteFile(photo);
     }

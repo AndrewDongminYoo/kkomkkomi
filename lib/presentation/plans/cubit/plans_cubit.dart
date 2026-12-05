@@ -141,7 +141,7 @@ class PlansCubit extends Cubit<PlansState> {
   /// Reads the offers and the management page again without showing a load, and keeps what the screen shows when
   /// the store does not answer. Answers whether the store gave offers.
   Future<bool> _refreshOffers() {
-    if (!state.sellsPlans || state.offersStatus == OffersStatus.loading) return Future.value(false);
+    if (!state.sellsPlans || state.offersStatus == OffersStatus.loading) return Future.syncValue(false);
     return _readOffers(isLoad: false);
   }
 

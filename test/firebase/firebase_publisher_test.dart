@@ -332,7 +332,7 @@ void main() {
       when(() => storage.ref(any())).thenReturn(reference);
       when(() => reference.getData(any()))
           .thenThrow(FirebaseException(plugin: 'firebase_storage', code: 'object-not-found'));
-      when(() => reference.putData(any(), any())).thenAnswer((_) => _FakeUploadTask(Future.value(_MockSnapshot())));
+      when(() => reference.putData(any(), any())).thenAnswer((_) => _FakeUploadTask(Future.syncValue(_MockSnapshot())));
       when(reference.delete).thenAnswer((_) async {});
       final cancel = Completer<void>().future;
       await publisher.uploadPhoto('clientPages/p/v/a.jpg', Uint8List(3), cancel: cancel);
@@ -497,7 +497,7 @@ void main() {
       when(() => storage.ref(any())).thenReturn(reference);
       when(() => reference.getData(any()))
           .thenThrow(FirebaseException(plugin: 'firebase_storage', code: 'object-not-found'));
-      when(() => reference.putData(any(), any())).thenAnswer((_) => _FakeUploadTask(Future.value(_MockSnapshot())));
+      when(() => reference.putData(any(), any())).thenAnswer((_) => _FakeUploadTask(Future.syncValue(_MockSnapshot())));
 
       await publisher.uploadPhoto('clientPages/p/v/z-before.jpg', bytes, cancel: Completer<void>().future);
 
