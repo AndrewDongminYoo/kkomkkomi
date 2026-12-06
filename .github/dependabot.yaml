@@ -4,7 +4,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-      day: monday
+      day: thursday
       timezone: Asia/Seoul
     groups:
       # Every version update, majors included, in one PR; CI runs the actions it bumps.
@@ -19,7 +19,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-      day: monday
+      day: tuesday
       timezone: Asia/Seoul
     groups:
       pub:
@@ -53,7 +53,7 @@ updates:
     directory: /android
     schedule:
       interval: weekly
-      day: monday
+      day: tuesday
       timezone: Asia/Seoul
     open-pull-requests-limit: 2
     ignore:
@@ -113,7 +113,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-      day: monday
+      day: wednesday
       timezone: Asia/Seoul
     open-pull-requests-limit: 2
     groups:
