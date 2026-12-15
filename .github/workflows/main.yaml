@@ -41,6 +41,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        id: flutter
         with:
           flutter-version: 3.50.0
           channel: stable
@@ -52,8 +53,36 @@ jobs:
       - name: Check import sorting
         run: dart run tool/check_imports.dart
 
+      # The Gradle build inside the Flutter SDK resolves its plugins from
+      # plugins.gradle.org only, and that host sometimes answers "not found" for
+      # files that it redirects to Maven Central. The key carries the Flutter
+      # version, because the SDK pins those plugins.
+      - name: Restore Gradle dependencies
+        id: gradle-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/*
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+          key: gradle-modules-${{ runner.os }}-flutter-${{ steps.flutter.outputs.VERSION }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-modules-${{ runner.os }}-flutter-${{ steps.flutter.outputs.VERSION }}-
+
       - name: Build the development debug APK
         run: flutter build apk --debug --flavor development --target lib/main_development.dart
+
+      # Only main saves, because pull requests can read its cache and the
+      # repository is at its cache size limit.
+      - name: Save Gradle dependencies
+        if: github.ref == 'refs/heads/main' && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/*
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
 
   ios:
     # Builds the development flavor from a clean checkout, without
