@@ -38,7 +38,7 @@ dev_dependencies:
   analyzer: ^14.7.0
   bloc_lint: ^0.4.5
   bloc_test: ^10.0.2
-  bloc_tools: ^0.1.0-dev.26
+  bloc_tools: ^0.1.0-dev.27
   build_runner: ^2.17.1
   camera_platform_interface: ^2.15.1
   flutter_gen_runner: ^5.15.1
