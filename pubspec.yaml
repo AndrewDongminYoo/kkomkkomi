@@ -8,7 +8,7 @@ environment:
   flutter: ^3.47.8
 
 dependencies:
-  bloc: ^9.2.2
+  bloc: ^9.2.3
   camera: ^0.12.2
   characters: ^1.4.1
   cloud_firestore: ^7.2.0
@@ -18,26 +18,26 @@ dependencies:
   firebase_storage: ^14.1.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.2
+  flutter_bloc: ^9.1.3
   flutter_localizations:
     sdk: flutter
   image: ^4.13.1
   image_picker: ^1.2.4
   intl: ^0.20.3
-  material_ui: ^1.12.0
+  material_ui: ^1.13.0
   path: ^1.9.1
   path_provider: ^2.1.6
   pdf: ^3.13.1
   printing: ^5.15.1
-  purchases_flutter: ^12.1.0
+  purchases_flutter: ^12.2.0
   share_plus: ^13.3.1
-  sqflite: ^2.4.6
+  sqflite: ^2.4.7
   url_launcher: ^6.3.3
 
 dev_dependencies:
   analyzer: ^14.7.0
-  bloc_lint: ^0.4.4
-  bloc_test: ^10.0.1
+  bloc_lint: ^0.4.5
+  bloc_test: ^10.0.2
   bloc_tools: ^0.1.0-dev.26
   build_runner: ^2.17.1
   camera_platform_interface: ^2.15.1
@@ -46,7 +46,7 @@ dev_dependencies:
     sdk: flutter
   import_sorter: ^4.6.0
   mocktail: ^1.0.5
-  sqflite_common_ffi: ^2.4.7
+  sqflite_common_ffi: ^2.4.8
   very_good_analysis: ^11.1.0
   yaml: ^3.1.4
 
